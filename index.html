@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Когенераційна установка «Теплоенерго» — Моніторинг</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="bi bi-lightning-charge-fill"></i> ТеплоЕнерго</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#monitoring">Моніторинг</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">Про об'єкт</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contacts">Контакти</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero text-center text-white">
+  <div class="container">
+    <h1><i class="bi bi-cpu"></i> Когенераційна установка «Теплоенерго»</h1>
+    <p class="lead">Система моніторингу в реальному часі</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="control-panel">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <button id="updateBtn" class="btn-custom btn-update">
+          <i class="bi bi-arrow-clockwise"></i> Оновити дані
+        </button>
+        <button id="autoBtn" class="btn-custom btn-auto">
+          <i class="bi bi-play-fill"></i> Автооновлення
+        </button>
+      </div>
+      <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                <span class="last-update">
+                    <i class="bi bi-clock"></i> Останнє оновлення:
+                    <span id="lastUpdate">--:--:--</span>
+                </span>
+        <span id="autoStatus" class="auto-status auto-off ms-2">Вимкнено</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="monitoring" class="mb-5">
+    <h2 class="text-white mb-4"><i class="bi bi-activity"></i> Параметри моніторингу</h2>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="monitor-card">
+          <div class="param-name"><i class="bi bi-lightning"></i> Електрична потужність</div>
+          <div>
+            <span id="param0" class="param-value">0</span>
+            <span class="param-unit">кВт</span>
+          </div>
+          <div id="status0" class="status-indicator status-normal">
+            <i class="bi bi-check-circle"></i> Норма
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="monitor-card">
+          <div class="param-name"><i class="bi bi-fire"></i> Теплова потужність</div>
+          <div>
+            <span id="param1" class="param-value">0</span>
+            <span class="param-unit">кВт</span>
+          </div>
+          <div id="status1" class="status-indicator status-normal">
+            <i class="bi bi-check-circle"></i> Норма
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="monitor-card">
+          <div class="param-name"><i class="bi bi-percent"></i> Загальний ККД</div>
+          <div>
+            <span id="param2" class="param-value">0</span>
+            <span class="param-unit">%</span>
+          </div>
+          <div id="status2" class="status-indicator status-normal">
+            <i class="bi bi-check-circle"></i> Норма
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="monitor-card">
+          <div class="param-name"><i class="bi bi-thermometer-high"></i> Температура димових газів</div>
+          <div>
+            <span id="param3" class="param-value">0</span>
+            <span class="param-unit">°C</span>
+          </div>
+          <div id="status3" class="status-indicator status-normal">
+            <i class="bi bi-check-circle"></i> Норма
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="info-card text-center">
+          <h5><i class="bi bi-gear"></i> Режим роботи</h5>
+          <span id="modeBadge" class="mode-badge mode-elec">
+                        <i class="bi bi-lightning-charge"></i> Електро пріоритет
+                    </span>
+          <p class="mt-3 text-muted small">Поточний режим керування установкою</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="info-card">
+          <h5><i class="bi bi-graph-up-arrow"></i> Економія первинної енергії</h5>
+          <div class="progress-custom mt-3">
+            <div id="economyBar" class="progress-bar-custom" style="width: 0%; background: linear-gradient(90deg, #4CAF50, #8BC34A);">
+              <span id="economyValue">0%</span>
+            </div>
+          </div>
+          <p class="mt-2 text-muted small">В порівнянні з роздільним виробництвом</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="info-card text-center">
+          <h5><i class="bi bi-wrench"></i> Час роботи до ТО</h5>
+          <div class="param-value" style="font-size: 36px;">
+            <span id="hoursToMaint">0</span>
+            <span class="param-unit">год</span>
+          </div>
+          <p class="mt-2 text-muted small">До планового технічного обслуговування</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="mb-5">
+    <div class="info-card">
+      <div class="row">
+        <div class="col-lg-8">
+          <h2>Про об'єкт</h2>
+          <p>
+            Когенераційна установка «Теплоенерго» — сучасний енергетичний об'єкт для одночасного
+            виробництва електричної та теплової енергії. Основна перевага — підвищення ККД до 85-90%
+            за рахунок використання тепла, що зазвичай втрачається.
+          </p>
+          <p>
+            Розташована в м. Суми. Оснащена газопоршневими агрегатами, системами автоматичного
+            керування та захисту. Використовує природний газ як паливо.
+          </p>
+        </div>
+        <div class="col-lg-4">
+          <img src="images/teploe.jpg" class="img-fluid rounded" alt="Когенераційна установка">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <h2 class="text-white mb-3">Технічні характеристики</h2>
+    <div class="params-table">
+      <table class="table table-striped table-hover mb-0">
+        <thead class="table-dark">
+        <tr>
+          <th>Параметр</th>
+          <th>Значення</th>
+          <th>Одиниця</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr><td>Встановлена потужність</td><td>5</td><td>МВт</td></tr>
+        <tr><td>Напруга</td><td>0.4 / 10</td><td>кВ</td></tr>
+        <tr><td>Рік запуску</td><td>2018</td><td>рік</td></tr>
+        <tr><td>Тип установки</td><td>Газопоршнева</td><td>-</td></tr>
+        <tr><td>Кількість агрегатів</td><td>2</td><td>шт</td></tr>
+        <tr><td>Номінальний ККД</td><td>85</td><td>%</td></tr>
+        <tr><td>Паливо</td><td>Природний газ</td><td>-</td></tr>
+        <tr><td>Режим роботи</td><td>Цілодобово</td><td>-</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="contacts" class="mb-5">
+    <div class="info-card">
+      <h2>Контакти</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <p><i class="bi bi-geo-alt"></i> <strong>Адреса:</strong> м. Суми</p>
+          <p><i class="bi bi-telephone"></i> <strong>Телефон:</strong> +380 50 123 45 67</p>
+        </div>
+        <div class="col-md-6">
+          <p><i class="bi bi-envelope"></i> <strong>Email:</strong> info@teploenergo.ua</p>
+          <p><i class="bi bi-clock-history"></i> <strong>Режим роботи:</strong> 24/7</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="text-white text-center p-4">
+  <p class="mb-0">© 2025 ТеплоЕнерго | Система моніторингу</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
